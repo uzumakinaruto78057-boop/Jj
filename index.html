@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ashish! 🎈</title>
+    <style>
+        /* Base Setup */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* --- SCREEN 1: THE CREATIVE 3D GIFT BOX --- */
+        .gift-container {
+            position: absolute;
+            text-align: center;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .gift-container h2 {
+            color: #fb6f92;
+            margin-bottom: 40px;
+            font-size: 1.8rem;
+            animation: bounce 2s infinite;
+        }
+
+        /* 3D Box Wrapper */
+        .box-wrapper {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin-bottom: 30px;
+        }
+
+        /* The Lid (Top Part) */
+        .box-lid {
+            position: absolute;
+            width: 172px;
+            height: 40px;
+            background: #ff477e;
+            left: -6px;
+            top: 0;
+            border-radius: 6px;
+            z-index: 3;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Ribbon Bow on Lid */
+        .box-lid::before {
+            content: '💝';
+            position: absolute;
+            top: -34px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.8rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+            animation: wobble 2.5s infinite ease-in-out;
+        }
+
+        /* Vertical Ribbon on Lid */
+        .box-lid::after {
+            content: '';
+            position: absolute;
+            background: #ffb703;
+            width: 34px;
+            height: 100%;
+            left: 69px;
+            top: 0;
+        }
+
+        /* The Main Box Body */
+        .box-body {
+            position: absolute;
+            width: 160px;
+            height: 130px;
+            background: #e63946;
+            bottom: 0;
+            border-radius: 0 0 12px 12px;
+            z-index: 2;
+            box-shadow: inset 0 10px 20px rgba(0,0,0,0.1), 0 15px 25px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        /* Cross Ribbons on Body */
+        .box-body::before {
+            content: '';
+            position: absolute;
+            background: #ffb703;
+            width: 34px;
+            height: 100%;
+            left: 63px;
+        }
+
+        /* Box Shadow Effect */
+        .box-shadow-floor {
+            position: absolute;
+            width: 140px;
+            height: 16px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            bottom: -25px;
+            left: 10px;
+            filter: blur(4px);
+            animation: shadowScale 2s infinite;
+        }
+
+        /* Hint Text Below Box */
+        .hint-text {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            font-weight: 500;
+            margin-top: 20px;
+            opacity: 0.8;
+        }
+
+        /* ANIMATION FOR FLYING LID */
+        .gift-container.open .box-lid {
+            transform: translateY(-120px) rotate(-15deg) scale(0.9);
+            opacity: 0;
+        }
+        
+        .gift-container.open {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+            transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+        }
+
+
+        /* --- SCREEN 2: THE CARD --- */
+        .card-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .card-container.reveal {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .card-container h1 {
+            color: #ff477e;
+            font-size: 2.3rem;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .card-container p {
+            color: #4a4a4a;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .cake-emoji {
+            font-size: 4rem;
+            animation: spin 4s linear infinite;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .party-demand {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #d90429;
+            background: #ffe3e3;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        /* --- ANIMATIONS & EFFECTS --- */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: translateX(-50%) rotate(0deg); }
+            25% { transform: translateX(-50%) rotate(-5deg); }
+            75% { transform: translateX(-50%) rotate(5deg); }
+        }
+
+        @keyframes shadowScale {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(0.8); opacity: 0.5; }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Simple Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+        }
+
+        .confetti-active .confetti {
+            animation: fall 3s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body id="body">
+
+    <!-- Creative Gift Box Wrapper -->
+    <div class="gift-container" id="giftBox" onclick="openGift()">
+        <h2>Tap to open your gift! 🎁</h2>
+        
+        <div class="box-wrapper">
+            <div class="box-lid"></div>
+            <div class="box-body"></div>
+            <div class="box-shadow-floor"></div>
+        </div>
+
+        <div class="hint-text">Wait for it... ✨</div>
+    </div>
+
+    <!-- The Hidden Birthday Card -->
+    <div class="card-container" id="birthdayCard">
+        <div class="cake-emoji">🎂</div>
+        <h1>Happy Birthday Ashish Bhai! 🥳👻👻</h1>
+        <p>Wishing you an absolute blast of a year ahead. May you get everything you've been working hard for!</p>
+        <p style="font-weight: bold; color: #ff477e; margin-bottom: 5px;">— From Your Bhai ❤️</p>
+        
+        <!-- The Final Demand -->
+        <div class="party-demand">partyy dede bkl 😂🎉</div>
+    </div>
+
+    <!-- Hidden Confetti Elements -->
+    <div id="confetti-wrapper"></div>
+
+    <script>
+        function openGift() {
+            const gift = document.getElementById('giftBox');
+            // Trigger the lid-flying and box-shrinking animations
+            gift.classList.add('open');
+            
+            // Wait for the lid animation to clear before switching screens
+            setTimeout(() => {
+                gift.style.display = 'none';
+                
+                const card = document.getElementById('birthdayCard');
+                card.classList.add('reveal');
+                
+                startConfetti();
+            }, 750); // Gives extra time to see the lid pop off!
+        }
+
+        function startConfetti() {
+            const wrapper = document.getElementById('confetti-wrapper');
+            document.getElementById('body').classList.add('confetti-active');
+            
+            const colors = ['#ff477e', '#ffb703', '#1abc9c', '#3498db', '#9b59b6'];
+            for (let i = 0; i < 60; i++) { // Boosted to 60 pieces for extra flair
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.width = (Math.random() * 8 + 6) + 'px';
+                confetti.style.height = confetti.style.width;
+                wrapper.appendChild(confetti);
+            }
+        }
+    </script>
+</body>
+</html>
+
